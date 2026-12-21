@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>초성 퀴즈 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="초성 퀴즈: 초성만 보고 알맞은 단어를 골라요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="초성만 보고 알맞은 단어를 골라요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>초성만 보고 맞혀 보세요</h1>
+  <p>"ㅅㄱ"를 보고 사과를 떠올릴 수 있나요? 초성 힌트와 주제를 보고 알맞은 단어를 60초 동안 최대한 많이 골라 보세요.</p>
+  <div class="game">
+    <div class="board-box"><div class="timebar"><i id="bar"></i></div><p id="cat" style="text-align:center;font-weight:700;color:var(--soft);margin:0">주제</p><p class="big" id="q">준비</p><div class="choices" id="ch"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 개수</span><b id="score">0</b></div><div class="stat"><span>남은 시간</span><b id="time">60</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 초성 보기</strong>가운데에 단어의 초성과 주제가 나와요.</li><li><strong>2. 단어 고르기</strong>아래 네 단어 중 초성이 맞는 단어를 골라요. 비슷한 초성의 함정 보기도 섞여 있어요.</li><li><strong>3. 점수</strong>맞히면 1점, 틀리면 3초가 줄어요.</li><li><strong>4. 종료</strong>60초가 지나면 끝나요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>주제를 먼저 보세요.</b> 주제를 알면 떠올릴 단어의 범위가 좁아져서 훨씬 빨리 답이 나와요.</p><p><b>첫 글자만 비교하세요.</b> 보기 중 첫 초성이 다른 단어를 먼저 지우면 남는 보기가 한두 개뿐인 경우가 많아요.</p><p><b>어휘력 놀이로 좋아요.</b> 아이와 함께 하면 단어와 맞춤법을 자연스럽게 익힐 수 있어요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="sum.html">숫자합 퍼즐</a><a href="reaction.html">반응속도 테스트</a><a href="memory.html">카드 짝 맞추기</a><a href="order.html">1부터 25까지</a><a href="color.html">색깔 글자 맞추기</a><a href="math.html">암산 스피드</a><a href="star.html">별 잡기</a><a href="pattern.html">불빛 순서 기억</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+const W={'과일':'사과 바나나 포도 딸기 수박 참외 복숭아 귤 레몬 자두 망고 키위 체리 앵두 오렌지','동물':'호랑이 사자 코끼리 기린 토끼 강아지 고양이 다람쥐 거북이 펭귄 하마 여우 늑대 판다 원숭이',
+'음식':'김치 비빔밥 떡볶이 라면 불고기 김밥 순대 만두 냉면 짜장면 갈비 잡채 된장국 치킨 피자','물건':'연필 지우개 가방 시계 안경 우산 의자 책상 컵 숟가락 냉장고 거울 베개 이불 칫솔',
+'장소':'학교 병원 공원 시장 도서관 바다 은행 극장 공항 우체국 놀이터 미용실 편의점 식당 박물관'};
+const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';const cho=w=>[...w].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CH[Math.floor(k/588)]:c}).join('');
+const ALL=Object.entries(W).flatMap(([c,s])=>s.split(' ').map(w=>[c,w]));
+let ans,score,time,run=false,last=0,raf,best=getBest('chosung');
+function q(){const[c,w]=ALL[Math.floor(Math.random()*ALL.length)];ans=w;$('cat').textContent='주제: '+c;$('q').textContent=cho(w);
+ const pool=ALL.filter(x=>x[1]!==w&&cho(x[1])!==cho(w)).sort((a,b)=>(cho(b[1])[0]===cho(w)[0])-(cho(a[1])[0]===cho(w)[0])||Math.random()-.5);
+ const opts=[w,...pool.slice(0,6).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1])].sort(()=>Math.random()-.5);
+ $('ch').innerHTML=opts.map(o=>`<button type="button" data-w="${o}">${o}</button>`).join('')}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run)return;if(b.dataset.w===ans){score++;msg('정답!')}else{time-=3;msg(`틀렸어요. 정답은 ${ans}, -3초`)}$('score').textContent=score;q()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;run=false;$('ch').innerHTML='';$('q').textContent='끝';
+ if(score>best){best=score;setBest('chosung',best);msg(`${score}개, 새 최고 기록이에요!`)}else msg(`${score}개 맞혔어요.`);$('best').textContent=best}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/60*100+'%';if(run)raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);score=0;time=60;last=0;run=true;$('score').textContent=0;msg('');q();raf=requestAnimationFrame(tick)});
+$('best').textContent=best;msg('시작 버튼을 누르세요.');
+
+}
+</script>
+</body>
+</html>

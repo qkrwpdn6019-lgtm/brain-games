@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qkrwpdn6019-lgtm.github.io/brain-games/sitemap.xml

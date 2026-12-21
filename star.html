@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>별 잡기 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="별 잡기: 잠깐 나타나는 별을 잡고 폭탄은 피해요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="잠깐 나타나는 별을 잡고 폭탄은 피해요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>번쩍이는 별을 잡아라</h1>
+  <p>3×3 칸 어딘가에 별이 잠깐 나타났다 사라져요. 30초 동안 별을 최대한 많이 잡고, 가끔 나오는 폭탄은 피하세요.</p>
+  <div class="game">
+    <div class="board-box"><div id="board" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>점수</span><b id="score">0</b></div><div class="stat"><span>남은 시간</span><b id="time">30</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 별이 나타나기 시작해요.</li><li><strong>2. 별 잡기</strong>★가 나타난 칸을 누르면 1점이에요.</li><li><strong>3. 폭탄 피하기</strong>✕ 폭탄을 누르면 3점이 깎여요. 빈칸을 눌러도 1점이 깎여요.</li><li><strong>4. 점점 빨라져요</strong>시간이 갈수록 별이 더 짧게 나타나요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>가운데를 보세요.</b> 시선을 가운데 칸에 두면 아홉 칸이 모두 한눈에 들어와 반응이 빨라져요.</p><p><b>폭탄은 색으로 구분하세요.</b> 별은 노란색, 폭탄은 빨간색이에요. 모양보다 색으로 먼저 판단하면 실수가 줄어요.</p><p><b>헛손질을 줄이세요.</b> 빈칸을 누르면 점수가 깎이니, 미리 누르기보다 나타난 걸 보고 누르는 게 좋아요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="sum.html">숫자합 퍼즐</a><a href="reaction.html">반응속도 테스트</a><a href="memory.html">카드 짝 맞추기</a><a href="order.html">1부터 25까지</a><a href="color.html">색깔 글자 맞추기</a><a href="math.html">암산 스피드</a><a href="pattern.html">불빛 순서 기억</a><a href="chosung.html">초성 퀴즈</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+let cells,score,time,run=false,last=0,raf,next=0,best=getBest('star');const board=$('board');
+function draw(){board.innerHTML=cells.map((c,i)=>`<button type="button" data-i="${i}" class="${c==='★'?'on':c==='✕'?'bad':''}">${c}</button>`).join('')}
+function spawn(){cells=Array(9).fill('');const i=Math.floor(Math.random()*9);cells[i]=Math.random()<.18?'✕':'★';draw();next=Math.max(450,1000-(30-time)*20)}
+board.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!run)return;const c=cells[+b.dataset.i];
+ if(c==='★'){score++;msg('잡았다!')}else if(c==='✕'){score-=3;msg('폭탄! -3점')}else{score--;msg('빈칸이에요. -1점')}$('score').textContent=score;spawn()});
+function tick(t){if(!run)return;const dt=last?t-last:0;last=t;time-=dt/1000;next-=dt;if(next<=0)spawn();
+ if(time<=0){time=0;run=false;cells=Array(9).fill('');draw();if(score>best){best=score;setBest('star',best);msg(`${score}점, 새 최고 기록이에요!`)}else msg(`${score}점을 얻었어요.`);$('best').textContent=best}
+ $('time').textContent=Math.ceil(time);if(run)raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);score=0;time=30;last=0;run=true;$('score').textContent=0;msg('');spawn();raf=requestAnimationFrame(tick)});
+cells=Array(9).fill('');draw();$('best').textContent=best;msg('시작 버튼을 누르세요.');
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>색깔 글자 맞추기 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="색깔 글자 맞추기: 글자의 뜻이 아니라 글자의 색을 골라요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="글자의 뜻이 아니라 글자의 색을 골라요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>글자 말고 색을 보세요</h1>
+  <p>"파랑"이라는 글자가 빨간색으로 쓰여 있다면 정답은 빨강이에요. 30초 동안 헷갈리는 글자의 진짜 색을 최대한 많이 맞혀 보세요.</p>
+  <div class="game">
+    <div class="board-box"><div class="timebar"><i id="bar"></i></div><p class="big" id="word">준비</p><div class="choices" id="ch"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 개수</span><b id="score">0</b></div><div class="stat"><span>남은 시간</span><b id="time">30</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 글자 보기</strong>가운데에 색 이름이 나와요. 글자 뜻과 글자 색이 서로 다를 수 있어요.</li><li><strong>2. 색 고르기</strong>아래 버튼 중 글자가 칠해진 색을 골라요. 글자 뜻은 무시하세요.</li><li><strong>3. 점수</strong>맞히면 1점, 틀리면 2초가 줄어요.</li><li><strong>4. 종료</strong>30초가 지나면 끝나요. 많이 맞힐수록 좋은 기록이에요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>글자를 흐리게 보세요.</b> 글자를 읽으려고 하면 뜻이 먼저 들어와요. 눈의 초점을 살짝 풀고 색 덩어리로 보면 덜 헷갈려요.</p><p><b>버튼 위치를 외우세요.</b> 버튼 순서는 매번 섞이지만, 버튼 색이 글자로만 적혀 있으니 위치보다 단어를 빠르게 읽는 연습도 도움이 돼요.</p><p><b>이 현상의 이름은 스트룹 효과예요.</b> 글자 뜻과 색이 다를 때 반응이 느려지는 현상을 심리학에서 스트룹 효과라고 불러요. 주의력 훈련에 자주 쓰여요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="sum.html">숫자합 퍼즐</a><a href="reaction.html">반응속도 테스트</a><a href="memory.html">카드 짝 맞추기</a><a href="order.html">1부터 25까지</a><a href="math.html">암산 스피드</a><a href="star.html">별 잡기</a><a href="pattern.html">불빛 순서 기억</a><a href="chosung.html">초성 퀴즈</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+const C=[['빨강','#e2384f'],['파랑','#2f6fe4'],['초록','#1f9d55'],['노랑','#e0a800'],['보라','#8a4fd8'],['검정','#222']];
+let ans,score,time,run=false,last=0,raf,best=getBest('color');
+function q(){const w=C[Math.floor(Math.random()*C.length)];let c;do{c=C[Math.floor(Math.random()*C.length)]}while(c===w&&Math.random()<.8);ans=c[0];
+ const el=$('word');el.textContent=w[0];el.style.color=c[1];
+ const opts=[c,...C.filter(x=>x!==c).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ $('ch').innerHTML=opts.map(o=>`<button type="button" data-c="${o[0]}">${o[0]}</button>`).join('')}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run)return;if(b.dataset.c===ans){score++;msg('정답!')}else{time-=2;msg('틀렸어요. -2초')}$('score').textContent=score;q()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;run=false;$('ch').innerHTML='';$('word').textContent='끝';$('word').style.color='';
+ if(score>best){best=score;setBest('color',best);msg(`${score}개, 새 최고 기록이에요!`)}else msg(`${score}개 맞혔어요.`);$('best').textContent=best}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/30*100+'%';if(run)raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);score=0;time=30;last=0;run=true;$('score').textContent=0;msg('');q();raf=requestAnimationFrame(tick)});
+$('best').textContent=best;msg('시작 버튼을 누르세요.');
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff8e1,#141432);--band:light-dark(#ffd23f,#26265c);--ink:light-dark(#1b1b3a,#f4f1ff);--soft:light-dark(#5a5878,#b9b6d8);--card:light-dark(#ffffff,#1e1e48);--acc:#ff5d73;--tile:light-dark(#fff,#2d2d6b);--line:light-dark(#1b1b3a,#0a0a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,.logo{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 6px}
+h2{font-size:clamp(24px,4vw,32px);margin:0 0 12px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--band);border-bottom:3px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px}
+.logo{font-size:26px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--acc);color:#fff;border:3px solid var(--line);font-weight:400}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+main section{padding:40px 0}
+.hero{background:var(--band);padding:24px 0 48px;border-bottom:3px solid var(--line)}
+.hero p{margin:0 0 20px;color:var(--ink);max-width:60ch}
+.ad{margin:24px auto;max-width:728px}
+.prose{max-width:70ch}
+.prose h2{margin-top:32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--line)}
+.steps strong{display:block;font-family:"Jua",sans-serif;font-size:22px;font-weight:400;color:var(--acc)}
+details{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+footer{background:var(--line);color:#f4f1ff;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#f4f1ff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 게임 공통 */
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:24px;align-items:start}
+@media(max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
+.board-box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:8px 8px 0 var(--line)}
+.side{display:grid;gap:12px}
+.stat{background:var(--card);border:3px solid var(--line);border-radius:16px;padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stat span{color:var(--soft);font-weight:600}
+.stat b{font:400 30px/1 "Jua",sans-serif}
+.btn{font:400 22px "Jua",sans-serif;min-height:52px;padding:0 20px;border:3px solid var(--line);border-radius:14px;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.grid{display:grid;gap:8px;touch-action:manipulation}
+.grid button,.tile{aspect-ratio:1;font:400 clamp(22px,6vw,38px)/1 "Jua",sans-serif;color:var(--ink);background:var(--tile);border:3px solid var(--line);border-radius:14px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s,background .15s}
+.grid button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.grid button.on{background:#ffd23f;color:#1b1b3a}
+.grid button.ok{background:#3ccf91;color:#1b1b3a}
+.grid button.bad{background:var(--acc);color:#fff}
+.grid button:disabled{cursor:default}
+.timebar{height:12px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--tile);margin-bottom:12px}
+.timebar i{display:block;height:100%;background:var(--acc);width:100%}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.choices button{min-height:60px;font:400 26px "Jua",sans-serif;border:3px solid var(--line);border-radius:14px;background:var(--tile);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.big{font:400 clamp(44px,12vw,84px)/1.1 "Jua",sans-serif;text-align:center;padding:24px 8px;margin:0}
+#msg{min-height:26px;font-weight:700;margin:12px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.gcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;box-shadow:6px 6px 0 var(--line);transition:transform .12s}
+.gcard:hover,.gcard:focus-visible{transform:translate(-2px,-2px)}
+.gcard i{display:grid;place-items:center;height:110px;border-radius:14px;border:3px solid var(--line);font:400 52px/1 "Jua",sans-serif;font-style:normal;color:#1b1b3a}
+.gcard b{font:400 24px/1.2 "Jua",sans-serif}
+.gcard span{color:var(--soft);font-size:15px}
+.more{display:flex;gap:10px;flex-wrap:wrap}
+.more a{border:2px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;background:var(--card)}

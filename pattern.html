@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>불빛 순서 기억 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="불빛 순서 기억: 켜지는 칸의 순서를 기억해 그대로 따라 눌러요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="켜지는 칸의 순서를 기억해 그대로 따라 눌러요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>불빛 순서를 기억하세요</h1>
+  <p>아홉 칸 중 몇 칸이 차례로 켜져요. 켜진 순서대로 똑같이 눌러 보세요. 맞힐 때마다 순서가 한 칸씩 길어집니다.</p>
+  <div class="game">
+    <div class="board-box"><div id="board" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>단계</span><b id="level">0</b></div><div class="stat"><span>최고 단계</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 보기</strong>시작하면 칸이 하나씩 노랗게 켜져요. 순서를 잘 봐 두세요.</li><li><strong>2. 따라 누르기</strong>불이 다 꺼지면 같은 순서로 칸을 눌러요.</li><li><strong>3. 단계 올리기</strong>다 맞히면 다음 단계에서 순서가 하나 더 늘어나요.</li><li><strong>4. 종료</strong>한 번이라도 틀리면 끝나요. 도달한 단계가 기록이에요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>숫자로 바꿔 외우세요.</b> 칸에 1부터 9까지 번호를 붙여 "3, 7, 5"처럼 숫자로 외우면 길어져도 잘 기억나요.</p><p><b>모양으로 묶으세요.</b> 순서가 대각선이나 ㄱ자처럼 모양을 그리면 하나의 덩어리로 기억할 수 있어요.</p><p><b>보통 7단계 안팎이에요.</b> 사람이 짧게 기억할 수 있는 항목은 대략 7개 안팎이라고 알려져 있어요. 10단계를 넘기면 아주 잘한 거예요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="sum.html">숫자합 퍼즐</a><a href="reaction.html">반응속도 테스트</a><a href="memory.html">카드 짝 맞추기</a><a href="order.html">1부터 25까지</a><a href="color.html">색깔 글자 맞추기</a><a href="math.html">암산 스피드</a><a href="star.html">별 잡기</a><a href="chosung.html">초성 퀴즈</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+let seq=[],pos=0,input=false,best=getBest('pattern');const board=$('board');
+function draw(lit=-1,bad=-1){board.innerHTML=Array.from({length:9},(_,i)=>`<button type="button" data-i="${i}" class="${i===lit?'on':i===bad?'bad':''}" aria-label="${i+1}번 칸"></button>`).join('')}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(){input=false;msg('잘 보세요…');await sleep(500);const sp=Math.max(280,550-seq.length*20);for(const i of seq){draw(i);await sleep(sp);draw();await sleep(150)}pos=0;input=true;msg('이제 따라 누르세요.')}
+function nextLv(){seq.push(Math.floor(Math.random()*9));$('level').textContent=seq.length;play()}
+board.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!input)return;const i=+b.dataset.i;
+ if(i===seq[pos]){draw(i);await sleep(150);draw();pos++;if(pos===seq.length){input=false;msg('정답!');await sleep(400);nextLv()}}
+ else{input=false;draw(-1,i);const lv=seq.length-1;if(lv>best){best=lv;setBest('pattern',best);msg(`틀렸어요. ${lv}단계, 새 최고 기록이에요!`)}else msg(`틀렸어요. ${lv}단계까지 성공했어요.`);$('best').textContent=best}});
+$('start').addEventListener('click',()=>{seq=[];nextLv()});draw();$('best').textContent=best;msg('시작 버튼을 누르세요.');
+
+}
+</script>
+</body>
+</html>

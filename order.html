@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1부터 25까지 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="1부터 25까지: 뒤섞인 숫자 1~25를 순서대로 빠르게 눌러요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="뒤섞인 숫자 1~25를 순서대로 빠르게 눌러요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>1부터 25까지 순서대로</h1>
+  <p>5×5 판에 숫자 1부터 25까지 뒤섞여 있어요. 1부터 차례대로 최대한 빨리 눌러 집중력과 시야를 넓혀 보세요.</p>
+  <div class="game">
+    <div class="board-box"><div id="board" class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>다음 숫자</span><b id="next">1</b></div><div class="stat"><span>기록</span><b id="time">0.00</b></div><div class="stat"><span>최고 기록</span><b id="best">-</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 숫자가 섞이고 시간이 흘러요.</li><li><strong>2. 순서대로 누르기</strong>1, 2, 3… 순서대로 숫자를 눌러요. 누른 숫자는 초록색으로 바뀌어요.</li><li><strong>3. 틀리면</strong>순서가 틀린 숫자를 누르면 빨갛게 깜빡이고 0.5초가 더해져요.</li><li><strong>4. 완주</strong>25까지 누르면 기록이 나와요. 짧을수록 좋아요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>눈은 한 발 앞서 움직이세요.</b> 지금 누를 숫자를 누르는 동안 다음 숫자를 미리 찾아 두면 기록이 크게 줄어요.</p><p><b>판 전체를 넓게 보세요.</b> 숫자 하나하나를 훑기보다 판 가운데를 보면서 주변을 넓게 보는 연습을 하면 시야가 넓어져요.</p><p><b>20초 안쪽이면 상위권이에요.</b> 처음에는 30~40초가 흔해요. 몇 번 하다 보면 20초대로 빨라집니다.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="sum.html">숫자합 퍼즐</a><a href="reaction.html">반응속도 테스트</a><a href="memory.html">카드 짝 맞추기</a><a href="color.html">색깔 글자 맞추기</a><a href="math.html">암산 스피드</a><a href="star.html">별 잡기</a><a href="pattern.html">불빛 순서 기억</a><a href="chosung.html">초성 퀴즈</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+let nums,next,t0,raf,run=false,pen=0,best=getBest('order');const board=$('board');
+const fmt=ms=>(ms/1000).toFixed(2);
+function draw(){board.innerHTML=nums.map(n=>`<button type="button" data-n="${n}" class="${n<next?'ok':''}">${n}</button>`).join('');$('next').textContent=next>25?'끝':next;$('best').textContent=best?fmt(best):'-'}
+function tick(){if(!run)return;$('time').textContent=fmt(performance.now()-t0+pen);raf=requestAnimationFrame(tick)}
+function begin(){nums=Array.from({length:25},(_,i)=>i+1).sort(()=>Math.random()-.5);next=1;pen=0;run=true;t0=performance.now();msg('1부터 눌러요!');draw();cancelAnimationFrame(raf);tick()}
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run)return;const n=+b.dataset.n;
+ if(n===next){next++;draw();if(next>25){run=false;const ms=performance.now()-t0+pen;$('time').textContent=fmt(ms);if(!best||ms<best){best=Math.round(ms);setBest('order',best);msg(`완주! ${fmt(ms)}초, 새 최고 기록이에요!`)}else msg(`완주! ${fmt(ms)}초 걸렸어요.`);draw()}}
+ else if(n>next){pen+=500;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),250);msg('순서가 틀렸어요. +0.5초')}});
+$('start').addEventListener('click',begin);nums=Array.from({length:25},(_,i)=>i+1);next=1;draw();msg('시작 버튼을 누르세요.');
+
+}
+</script>
+</body>
+</html>

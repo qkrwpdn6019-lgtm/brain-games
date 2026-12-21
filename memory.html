@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카드 짝 맞추기 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="카드 짝 맞추기: 뒤집힌 카드 16장에서 같은 모양 8쌍을 찾아요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="뒤집힌 카드 16장에서 같은 모양 8쌍을 찾아요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>같은 그림 카드를 찾아라</h1>
+  <p>뒤집힌 카드 16장 속에 같은 모양이 두 장씩 숨어 있어요. 두 장씩 뒤집어 최대한 적은 횟수로 8쌍을 모두 찾아 보세요.</p>
+  <div class="game">
+    <div class="board-box"><div id="board" class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>시도 횟수</span><b id="moves">0</b></div><div class="stat"><span>찾은 짝</span><b id="found">0/8</b></div><div class="stat"><span>최소 시도</span><b id="best">-</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 카드 뒤집기</strong>카드를 한 장 누르면 앞면이 보여요.</li><li><strong>2. 두 장 비교</strong>두 번째 카드를 뒤집어 같은 모양이면 그대로 열려 있어요.</li><li><strong>3. 다시 덮기</strong>모양이 다르면 잠시 뒤 두 장 모두 다시 뒤집혀요. 위치를 잘 기억해 두세요.</li><li><strong>4. 완성</strong>8쌍을 모두 찾으면 끝나요. 시도 횟수가 적을수록 좋은 기록이에요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>줄 단위로 외우세요.</b> 한 번에 전부 외우기보다 "윗줄 왼쪽에 하트" 처럼 위치를 말로 붙여 기억하면 오래 남아요.</p><p><b>모르는 카드부터 여세요.</b> 첫 장은 아직 안 본 카드를 뒤집고, 그 모양을 이미 본 적이 있다면 두 번째로 그 자리를 여는 게 기본 전략이에요.</p><p><b>최소 기록은 8번이에요.</b> 운이 아주 좋으면 8번 만에 끝나지만, 보통 12~16번이면 잘한 기록이에요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="sum.html">숫자합 퍼즐</a><a href="reaction.html">반응속도 테스트</a><a href="order.html">1부터 25까지</a><a href="color.html">색깔 글자 맞추기</a><a href="math.html">암산 스피드</a><a href="star.html">별 잡기</a><a href="pattern.html">불빛 순서 기억</a><a href="chosung.html">초성 퀴즈</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+const SY=['★','●','▲','■','◆','♥','♣','♠'];let cards,open,done,moves,lock,best=getBest('memory');const board=$('board');
+function draw(){board.innerHTML=cards.map((c,i)=>{const up=open.includes(i)||done.includes(i);return `<button type="button" data-i="${i}" class="${done.includes(i)?'ok':up?'on':''}" aria-label="${up?c:'뒤집힌 카드'}">${up?c:'?'}</button>`}).join('');
+ $('moves').textContent=moves;$('found').textContent=done.length/2+'/8';$('best').textContent=best||'-'}
+function begin(){cards=[...SY,...SY].sort(()=>Math.random()-.5);open=[];done=[];moves=0;lock=false;msg('카드를 두 장씩 뒤집어 보세요.');draw()}
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock)return;const i=+b.dataset.i;if(open.includes(i)||done.includes(i))return;
+ open.push(i);draw();if(open.length<2)return;moves++;const[a,c]=open;
+ if(cards[a]===cards[c]){done.push(a,c);open=[];draw();if(done.length===16){if(!best||moves<best){best=moves;setBest('memory',moves);msg(`완성! ${moves}번 만에, 새 최고 기록이에요!`)}else msg(`완성! ${moves}번 만에 찾았어요.`);draw()}}
+ else{lock=true;draw();setTimeout(()=>{open=[];lock=false;draw()},700)}});
+$('start').addEventListener('click',begin);begin();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숫자합 퍼즐 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="숫자합 퍼즐: 숫자 타일을 골라 목표 합을 맞추는 60초 덧셈 게임. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="숫자 타일을 골라 목표 합을 맞추는 60초 덧셈 게임. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>60초 안에 목표 합을 맞춰라</h1>
+  <p>숫자 타일을 골라 더한 값이 목표 숫자와 같아지면 타일이 터지고 점수가 올라가요. 한 번에 많은 타일을 쓸수록 점수가 커집니다.</p>
+  <div class="game">
+    <div class="board-box"><div class="timebar"><i id="bar"></i></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+<div style="font:400 20px Jua,sans-serif">목표 <b id="target" style="display:inline-block;min-width:64px;text-align:center;font:400 40px Jua,sans-serif;background:var(--acc);color:#fff;border:3px solid var(--line);border-radius:14px;padding:0 10px">10</b></div>
+<div id="sum" style="font-weight:700;color:var(--soft)">지금 합 0</div></div>
+<div id="board" class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>점수</span><b id="score">0</b></div><div class="stat"><span>남은 시간</span><b id="time">60</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><div class="stat"><span>연속 성공</span><b id="combo">0</b></div><button class="btn" id="start">시작하기</button><button class="btn ghost" id="clear">선택 취소</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 목표 확인</strong>빨간 칸의 목표 숫자를 확인해요. 목표는 매번 7에서 20 사이로 바뀝니다.</li><li><strong>2. 타일 고르기</strong>숫자판에서 타일을 눌러 골라요. 위치와 상관없이 아무 타일이나 고를 수 있고, 다시 누르면 선택이 풀려요.</li><li><strong>3. 합 맞추기</strong>고른 숫자의 합이 목표와 같아지면 타일이 터지고 새 숫자가 채워져요. 목표를 넘기면 선택이 초기화되고 연속 성공이 끊겨요.</li><li><strong>4. 점수 쌓기</strong>쓴 타일 수 × 10점에 연속 성공 보너스가 붙어요. 성공할 때마다 2초가 추가됩니다.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>작은 숫자를 아껴 두세요.</b> 1, 2, 3 같은 작은 숫자는 마지막에 합을 정확히 맞출 때 쓰기 좋아요. 큰 숫자로 목표에 가깝게 다가간 뒤 작은 숫자로 마무리하면 실수가 줄어듭니다.</p><p><b>타일을 많이 쓸수록 이득이에요.</b> 점수는 사용한 타일 수에 비례해요. 목표가 12라면 9+3보다 4+3+2+2+1이 두 배 넘는 점수를 줍니다.</p><p><b>시간 보너스를 활용하세요.</b> 성공할 때마다 2초가 늘어나서, 빠르게 연속으로 맞추면 60초보다 훨씬 오래 플레이할 수 있어요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="reaction.html">반응속도 테스트</a><a href="memory.html">카드 짝 맞추기</a><a href="order.html">1부터 25까지</a><a href="color.html">색깔 글자 맞추기</a><a href="math.html">암산 스피드</a><a href="star.html">별 잡기</a><a href="pattern.html">불빛 순서 기억</a><a href="chosung.html">초성 퀴즈</a><a href="slide.html">숫자 슬라이드</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+
+const N=25,LIMIT=60;let S,best=getBest('sum'),last=0,raf;
+const rnd=()=>1+Math.floor(Math.random()*9),nt=()=>7+Math.floor(Math.random()*14);
+const fresh=()=>({nums:Array.from({length:N},rnd),sel:[],target:nt(),score:0,time:LIMIT,combo:0,run:false});
+const board=$('board');
+function draw(){
+ board.innerHTML=S.nums.map((n,i)=>`<button type="button" data-i="${i}" class="${S.sel.includes(i)?'on':''}">${n}</button>`).join('');
+ const sum=S.sel.reduce((a,i)=>a+S.nums[i],0);
+ $('sum').textContent='지금 합 '+sum;$('target').textContent=S.target;$('score').textContent=S.score;
+ $('time').textContent=Math.ceil(S.time);$('combo').textContent=S.combo;$('best').textContent=best;
+ $('bar').style.width=Math.min(100,S.time/LIMIT*100)+'%';
+}
+board.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!S.run)return;
+ const i=+b.dataset.i,k=S.sel.indexOf(i);k>=0?S.sel.splice(k,1):S.sel.push(i);
+ const sum=S.sel.reduce((a,j)=>a+S.nums[j],0);
+ if(sum===S.target){const u=S.sel.length;S.combo++;const g=u*10+(S.combo-1)*5;S.score+=g;S.time=Math.min(S.time+2,99);
+  S.sel.forEach(j=>S.nums[j]=rnd());S.sel=[];S.target=nt();msg(`성공! 타일 ${u}개로 +${g}점`);}
+ else if(sum>S.target){S.sel=[];S.combo=0;msg('목표를 넘었어요. 선택을 초기화했어요.');} else msg('');
+ draw();
+});
+function tick(t){if(!S.run)return;if(last)S.time-=(t-last)/1000;last=t;
+ if(S.time<=0){S.time=0;S.run=false;S.sel=[];if(S.score>best){best=S.score;setBest('sum',best);msg(`시간 끝! ${S.score}점, 새 최고 기록이에요!`)}else msg(`시간 끝! ${S.score}점을 얻었어요.`);draw();return}
+ $('time').textContent=Math.ceil(S.time);$('bar').style.width=Math.min(100,S.time/LIMIT*100)+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);S=fresh();S.run=true;last=0;msg('목표 합을 만들어 보세요!');draw();raf=requestAnimationFrame(tick)});
+$('clear').addEventListener('click',()=>{if(!S.run)return;S.sel=[];msg('선택을 취소했어요.');draw()});
+S=fresh();draw();msg('시작 버튼을 누르세요.');
+
+}
+</script>
+</body>
+</html>
