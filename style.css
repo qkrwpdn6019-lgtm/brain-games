@@ -62,3 +62,6 @@ footer a{color:#f4f1ff}
 .gcard span{color:var(--soft);font-size:15px}
 .more{display:flex;gap:10px;flex-wrap:wrap}
 .more a{border:2px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;background:var(--card)}
+/* 블로그에 iframe으로 넣었을 때: 게임판만 보이기 */
+.embed header,.embed footer,.embed .ad,.embed main>section:not(.hero),.embed .hero h1,.embed .hero .wrap>p:first-of-type{display:none}
+.embed body{background:transparent}.embed .hero{border:0;padding:8px 0;background:transparent}
