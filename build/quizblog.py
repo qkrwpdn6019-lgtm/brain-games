@@ -21,7 +21,7 @@ TITLES = {
 qz = [q for q in QUIZZES if q['slug'].startswith(prefix)]
 for n, g in enumerate(qz, start):
     url = BASE + g['slug'] + '.html'
-    ex = ''.join(f'<h3>예시 {k+1}. {q["q"]}</h3>\n<p><b>정답: {q["a"]}</b>. {q["e"]}</p>\n' for k, q in enumerate(g['qs'][:3]))
+    ex = ''.join(f'<h3>예시 {k+1}. {q["q"]}</h3>\n<p>보기: {" / ".join(q["o"])}</p>\n<p><b>정답: {q["a"]}</b>. {q["e"]}</p>\n' for k, q in enumerate(g['qs'][:3]))
     how = ''.join(f'<li><b>{a}</b>: {b}</li>' for a, b in g['how'])
     tips = ''.join(f'<h3>{a.rstrip(".")}</h3>\n<p>{b}</p>\n' for a, b in g['tips'])
     faq = ''.join(f'<h3>Q. {a}</h3>\n<p>{b}</p>\n' for a, b in g['faq'])
