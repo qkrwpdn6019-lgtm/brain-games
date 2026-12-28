@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문화유산 어느 나라? - 1분 두뇌 게임</title>
+<meta name="claude:search" content="문화유산 어느 나라?: 문화유산을 보고 만든 나라나 시대를 골라요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="문화유산을 보고 만든 나라나 시대를 골라요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>이 문화유산, 어느 나라 것일까?</h1>
+  <p>첨성대, 무령왕릉, 팔만대장경… 문화유산 24개를 보고 고구려, 백제, 신라, 고려, 조선 중 어디서 만든 것인지 맞혀 보세요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>지역을 떠올리세요.</b> 경주는 신라, 공주와 부여와 익산은 백제, 중국 지안은 고구려예요. 위치만 알아도 반은 맞혀요.</p><p><b>재료로 구분하세요.</b> 청자는 고려, 백자는 조선을 대표해요.</p><p><b>왕과 짝지으세요.</b> 선덕여왕은 첨성대와 황룡사 9층 목탑, 정조는 수원 화성처럼 인물과 함께 기억하면 쉬워요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-ox.html">한국사 OX 퀴즈</a><a href="korean-chosung.html">역사 인물 초성 퀴즈</a><a href="korean-years.html">한국사 연도 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-blank.html">한국사 빈칸 채우기</a><a href="korean-events.html">설명 보고 사건 맞히기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a><a href="korean-wrong.html">틀린 것 고르기</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-heritage",DATA=[{"q": "첨성대은(는) 어느 나라(시대) 것일까?", "a": "신라", "o": ["신라", "고구려", "백제", "고려"], "e": "첨성대: 신라. 경주에 있는 천문 관측대예요."}, {"q": "석굴암은(는) 어느 나라(시대) 것일까?", "a": "신라", "o": ["신라", "백제", "고려", "조선"], "e": "석굴암: 신라. 통일신라 때 경주 토함산에 만들었어요."}, {"q": "불국사은(는) 어느 나라(시대) 것일까?", "a": "신라", "o": ["신라", "고구려", "백제", "조선"], "e": "불국사: 신라. 통일신라 때 크게 지어진 경주의 절이에요."}, {"q": "팔만대장경은(는) 어느 나라(시대) 것일까?", "a": "고려", "o": ["고려", "고구려", "신라", "백제"], "e": "팔만대장경: 고려. 몽골 침입 때 새긴 대장경판이에요."}, {"q": "직지심체요절은(는) 어느 나라(시대) 것일까?", "a": "고려", "o": ["고려", "조선", "고구려", "신라"], "e": "직지심체요절: 고려. 1377년 금속활자로 찍은 책이에요."}, {"q": "경복궁은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "신라", "백제", "고구려"], "e": "경복궁: 조선. 조선의 법궁으로 1395년에 지었어요."}, {"q": "수원 화성은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "백제", "신라", "고려"], "e": "수원 화성: 조선. 정조 때 쌓은 성곽이에요."}, {"q": "종묘은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "고구려", "신라", "고려"], "e": "종묘: 조선. 조선 왕과 왕비의 신주를 모신 곳이에요."}, {"q": "창덕궁은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "고구려", "신라", "고려"], "e": "창덕궁: 조선. 조선의 궁궐로 후원이 유명해요."}, {"q": "장군총은(는) 어느 나라(시대) 것일까?", "a": "고구려", "o": ["고구려", "조선", "고려", "백제"], "e": "장군총: 고구려. 중국 지안에 있는 돌무지무덤이에요."}, {"q": "광개토대왕릉비은(는) 어느 나라(시대) 것일까?", "a": "고구려", "o": ["고구려", "고려", "백제", "조선"], "e": "광개토대왕릉비: 고구려. 장수왕이 아버지의 업적을 새겨 세웠어요."}, {"q": "무령왕릉은(는) 어느 나라(시대) 것일까?", "a": "백제", "o": ["백제", "신라", "고려", "조선"], "e": "무령왕릉: 백제. 공주에 있는 백제 무령왕의 무덤이에요."}, {"q": "정림사지 5층 석탑은(는) 어느 나라(시대) 것일까?", "a": "백제", "o": ["백제", "고구려", "고려", "신라"], "e": "정림사지 5층 석탑: 백제. 부여에 있는 백제의 석탑이에요."}, {"q": "미륵사지 석탑은(는) 어느 나라(시대) 것일까?", "a": "백제", "o": ["백제", "고려", "고구려", "신라"], "e": "미륵사지 석탑: 백제. 익산에 있는 백제의 석탑이에요."}, {"q": "백제 금동대향로은(는) 어느 나라(시대) 것일까?", "a": "백제", "o": ["백제", "고려", "신라", "조선"], "e": "백제 금동대향로: 백제. 부여에서 발견된 향로예요."}, {"q": "무용총 수렵도은(는) 어느 나라(시대) 것일까?", "a": "고구려", "o": ["고구려", "조선", "백제", "신라"], "e": "무용총 수렵도: 고구려. 고구려 고분 벽화로 말 타고 사냥하는 모습이 그려져 있어요."}, {"q": "천마총 천마도은(는) 어느 나라(시대) 것일까?", "a": "신라", "o": ["신라", "조선", "고구려", "백제"], "e": "천마총 천마도: 신라. 경주 천마총에서 나온 그림이에요."}, {"q": "황룡사 9층 목탑은(는) 어느 나라(시대) 것일까?", "a": "신라", "o": ["신라", "조선", "백제", "고려"], "e": "황룡사 9층 목탑: 신라. 선덕여왕 때 세운 거대한 목탑이에요(지금은 터만 남음)."}, {"q": "부석사 무량수전은(는) 어느 나라(시대) 것일까?", "a": "고려", "o": ["고려", "조선", "고구려", "백제"], "e": "부석사 무량수전: 고려. 고려 때 지어진 목조 건물이에요."}, {"q": "상감청자은(는) 어느 나라(시대) 것일까?", "a": "고려", "o": ["고려", "신라", "백제", "고구려"], "e": "상감청자: 고려. 고려에서 발달한 독창적인 도자기 기법이에요."}, {"q": "훈민정음 해례본은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "신라", "고구려", "고려"], "e": "훈민정음 해례본: 조선. 훈민정음의 원리를 설명한 책이에요."}, {"q": "동의보감은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "고려", "고구려", "백제"], "e": "동의보감: 조선. 허준이 쓴 의학책이에요."}, {"q": "동궁과 월지(안압지)은(는) 어느 나라(시대) 것일까?", "a": "신라", "o": ["신라", "고구려", "고려", "백제"], "e": "동궁과 월지(안압지): 신라. 통일신라 때 경주에 만든 궁궐 연못이에요."}, {"q": "대동여지도은(는) 어느 나라(시대) 것일까?", "a": "조선", "o": ["조선", "신라", "백제", "고려"], "e": "대동여지도: 조선. 김정호가 만든 지도예요."}],CONF={"ox": false, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>

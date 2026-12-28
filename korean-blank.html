@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사 빈칸 채우기 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="한국사 빈칸 채우기: 문장의 빈칸에 들어갈 말을 골라요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="문장의 빈칸에 들어갈 말을 골라요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>빈칸에 들어갈 말은?</h1>
+  <p>교과서 핵심 문장에서 중요한 단어 하나를 비워 두었어요. 문장 23개 중 10개가 나오니 빈칸에 들어갈 말을 골라 보세요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>문장 전체를 읽으세요.</b> 빈칸 앞뒤에 연도나 인물이 단서로 들어 있어요. 그 단서로 시대를 먼저 정하면 보기가 줄어요.</p><p><b>비슷한 말을 구분하세요.</b> 집현전과 규장각, 균역법과 대동법처럼 짝으로 헷갈리는 말이 보기로 나와요. 왕과 함께 기억하세요.</p><p><b>소리 내어 읽어 보세요.</b> 정답을 넣은 문장을 소리 내어 한 번 읽으면 기억에 오래 남아요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-ox.html">한국사 OX 퀴즈</a><a href="korean-chosung.html">역사 인물 초성 퀴즈</a><a href="korean-years.html">한국사 연도 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-heritage.html">문화유산 어느 나라?</a><a href="korean-events.html">설명 보고 사건 맞히기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a><a href="korean-wrong.html">틀린 것 고르기</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-blank",DATA=[{"q": "고구려 ___대왕은 영토를 크게 넓히고 영락이라는 연호를 썼다.", "a": "광개토", "o": ["광개토", "장수", "소수림", "고국천"], "e": "광개토대왕(재위 391~413)이에요."}, {"q": "고구려 장수왕은 427년 수도를 ___으로 옮겼다.", "a": "평양", "o": ["평양", "국내성", "한성", "웅진"], "e": "남쪽으로 세력을 넓히려는 뜻이었어요."}, {"q": "백제는 475년 수도를 ___으로 옮겼다.", "a": "웅진", "o": ["웅진", "사비", "한성", "평양"], "e": "오늘날의 공주예요."}, {"q": "백제 성왕은 538년 수도를 ___로 옮겼다.", "a": "사비", "o": ["사비", "웅진", "한성", "금성"], "e": "오늘날의 부여예요."}, {"q": "신라의 수도 금성은 오늘날의 ___이다.", "a": "경주", "o": ["경주", "공주", "부여", "개성"], "e": "천 년 동안 신라의 수도였어요."}, {"q": "고려 광종은 958년 ___ 제도를 처음 실시했다.", "a": "과거", "o": ["과거", "음서", "골품", "향약"], "e": "시험으로 관리를 뽑는 제도예요."}, {"q": "고려 광종은 ___법으로 억울하게 노비가 된 사람을 풀어 주었다.", "a": "노비안검", "o": ["노비안검", "균역", "대동", "호패"], "e": "호족의 세력을 약화하는 효과도 있었어요."}, {"q": "서희는 거란과의 담판으로 ___ 6주를 얻었다.", "a": "강동", "o": ["강동", "강서", "동북", "서북"], "e": "993년 거란의 1차 침입 때의 일이에요."}, {"q": "몽골이 침입하자 고려는 1232년 수도를 ___로 옮겼다.", "a": "강화도", "o": ["강화도", "제주도", "서경", "남경"], "e": "바다에 약한 몽골군을 막기 위해서였어요."}, {"q": "이성계는 ___ 회군으로 권력을 잡았다.", "a": "위화도", "o": ["위화도", "강화도", "진도", "거제도"], "e": "1388년 요동 정벌 도중 군대를 돌렸어요."}, {"q": "세종은 학문 연구 기관인 ___을 키웠다.", "a": "집현전", "o": ["집현전", "규장각", "홍문관", "성균관"], "e": "집현전 학자들이 훈민정음 창제에 참여했어요."}, {"q": "정조는 왕실 도서관이자 연구 기관인 ___을 설치했다.", "a": "규장각", "o": ["규장각", "집현전", "사간원", "의금부"], "e": "1776년 정조 즉위 해에 설치했어요."}, {"q": "영조는 군포 부담을 줄이려고 ___법을 실시했다.", "a": "균역", "o": ["균역", "대동", "호패", "과전"], "e": "1750년, 군포를 2필에서 1필로 줄였어요."}, {"q": "광해군 때 경기도에서 처음 실시된 ___법은 특산물 대신 쌀로 세금을 내게 했다.", "a": "대동", "o": ["대동", "균역", "과전", "직전"], "e": "1608년의 일이에요."}, {"q": "정약용은 수원 화성 공사에 ___를 고안해 썼다.", "a": "거중기", "o": ["거중기", "측우기", "혼천의", "자격루"], "e": "무거운 돌을 적은 힘으로 들어 올리는 기계예요."}, {"q": "흥선대원군은 임진왜란 때 불탄 ___을 다시 지었다.", "a": "경복궁", "o": ["경복궁", "창덕궁", "덕수궁", "창경궁"], "e": "왕실의 권위를 세우려는 목적이었어요."}, {"q": "1876년 일본과 맺은 불평등 조약은 ___ 조약이다.", "a": "강화도", "o": ["강화도", "한성", "제물포", "시모노세키"], "e": "조일 수호 조규라고도 해요."}, {"q": "1919년 ___에서 대한민국 임시정부가 세워졌다.", "a": "상하이", "o": ["상하이", "베이징", "도쿄", "충칭"], "e": "이후 여러 곳을 옮겨 다니다 충칭에서 광복을 맞았어요."}, {"q": "안중근은 1909년 ___역에서 이토 히로부미를 저격했다.", "a": "하얼빈", "o": ["하얼빈", "다롄", "상하이", "뤼순"], "e": "이후 뤼순 감옥에서 순국했어요."}, {"q": "김구의 호는 ___이다.", "a": "백범", "o": ["백범", "도산", "단재", "우남"], "e": "자서전 백범일지로 유명해요."}, {"q": "이순신은 1597년 ___ 해전에서 13척의 배로 승리했다.", "a": "명량", "o": ["명량", "한산도", "노량", "옥포"], "e": "울돌목의 거센 물살을 이용했어요."}, {"q": "이순신은 1592년 ___ 대첩에서 학익진으로 크게 이겼다.", "a": "한산도", "o": ["한산도", "명량", "노량", "행주"], "e": "임진왜란 3대 대첩 중 하나예요."}, {"q": "권율은 1593년 ___ 대첩에서 일본군을 물리쳤다.", "a": "행주", "o": ["행주", "진주", "한산도", "명량"], "e": "임진왜란 3대 대첩 중 하나예요."}],CONF={"ox": false, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>

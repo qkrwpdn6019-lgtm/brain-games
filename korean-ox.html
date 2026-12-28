@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사 OX 퀴즈 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="한국사 OX 퀴즈: 한국사 문장을 읽고 맞으면 O, 틀리면 X. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="한국사 문장을 읽고 맞으면 O, 틀리면 X. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>맞으면 O, 틀리면 X</h1>
+  <p>삼국 시대부터 광복까지, 한국사 문장 24개 중 10개가 나와요. 맞는 말이면 O, 틀린 말이면 X를 고르세요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요. O 또는 X 중 하나를 고르면 돼요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>숫자와 이름을 의심하세요.</b> 틀린 문장은 대개 연도, 인물, 나라 이름 하나만 바꿔 놓아요. 그 부분을 집중해서 보세요.</p><p><b>헷갈리는 짝을 정리하세요.</b> 강감찬과 서희, 을지문덕과 이순신처럼 자주 바뀌어 나오는 인물을 짝으로 정리해 두면 좋아요.</p><p><b>해설로 복습하세요.</b> X 문제의 해설에는 바른 내용이 들어 있어요. 틀린 문장을 바르게 고쳐 말해 보면 오래 기억돼요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-chosung.html">역사 인물 초성 퀴즈</a><a href="korean-years.html">한국사 연도 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-heritage.html">문화유산 어느 나라?</a><a href="korean-blank.html">한국사 빈칸 채우기</a><a href="korean-events.html">설명 보고 사건 맞히기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a><a href="korean-wrong.html">틀린 것 고르기</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-ox",DATA=[{"q": "고구려를 세운 사람은 주몽이다.", "a": "O", "o": ["O", "X"], "e": "주몽(동명성왕)이 기원전 37년에 세웠다고 전해져요."}, {"q": "삼국 중 가장 먼저 불교를 공인한 나라는 신라다.", "a": "X", "o": ["O", "X"], "e": "고구려가 372년 가장 먼저 공인했고, 신라는 527년 법흥왕 때 공인했어요."}, {"q": "백제의 마지막 왕은 의자왕이다.", "a": "O", "o": ["O", "X"], "e": "백제는 660년 의자왕 때 멸망했어요."}, {"q": "고려를 세운 사람은 왕건이다.", "a": "O", "o": ["O", "X"], "e": "918년 고려를 세웠어요."}, {"q": "팔만대장경은 고려 시대에 만들어졌다.", "a": "O", "o": ["O", "X"], "e": "몽골의 침입을 불교의 힘으로 막고자 만들었어요."}, {"q": "거북선을 이끌고 왜군을 무찌른 장군은 강감찬이다.", "a": "X", "o": ["O", "X"], "e": "이순신이에요. 강감찬은 고려 때 귀주대첩의 주인공이에요."}, {"q": "훈민정음은 1446년에 반포됐다.", "a": "O", "o": ["O", "X"], "e": "1443년에 만들고 1446년에 반포했어요."}, {"q": "발해를 세운 사람은 대조영이다.", "a": "O", "o": ["O", "X"], "e": "698년 고구려 유민과 말갈인을 이끌고 세웠어요."}, {"q": "살수대첩을 승리로 이끈 장군은 을지문덕이다.", "a": "O", "o": ["O", "X"], "e": "612년 수나라 대군을 물리쳤어요."}, {"q": "귀주대첩을 이끈 사람은 서희다.", "a": "X", "o": ["O", "X"], "e": "1019년 강감찬이 이끌었어요. 서희는 외교 담판으로 강동 6주를 얻었어요."}, {"q": "3·1 운동은 1919년에 일어났다.", "a": "O", "o": ["O", "X"], "e": "전국으로 퍼진 독립 만세 운동이에요."}, {"q": "대한민국 임시정부는 베이징에서 처음 세워졌다.", "a": "X", "o": ["O", "X"], "e": "1919년 중국 상하이에서 세워졌어요."}, {"q": "광복절은 8월 15일이다.", "a": "O", "o": ["O", "X"], "e": "1945년 8월 15일 일본으로부터 해방됐어요."}, {"q": "6·25 전쟁은 1950년에 시작됐다.", "a": "O", "o": ["O", "X"], "e": "1950년 6월 25일 북한의 남침으로 시작됐어요."}, {"q": "첨성대는 고구려의 천문대다.", "a": "X", "o": ["O", "X"], "e": "경주에 있는 신라의 천문대예요."}, {"q": "직지심체요절은 현존하는 가장 오래된 금속활자본이다.", "a": "O", "o": ["O", "X"], "e": "1377년 고려 청주 흥덕사에서 찍었어요."}, {"q": "고려의 수도는 개경이다.", "a": "O", "o": ["O", "X"], "e": "오늘날의 개성이에요."}, {"q": "조선은 건국한 해부터 줄곧 한양이 수도였다.", "a": "X", "o": ["O", "X"], "e": "1392년 개경에서 건국하고 1394년 한양으로 옮겼어요."}, {"q": "동학 농민 운동은 1894년에 일어났다.", "a": "O", "o": ["O", "X"], "e": "전봉준 등이 이끌었어요."}, {"q": "안중근은 하얼빈역에서 이토 히로부미를 저격했다.", "a": "O", "o": ["O", "X"], "e": "1909년의 일이에요."}, {"q": "석굴암은 백제의 문화유산이다.", "a": "X", "o": ["O", "X"], "e": "경주에 있는 신라의 문화유산이에요."}, {"q": "장보고는 청해진을 설치해 해상 무역을 이끌었다.", "a": "O", "o": ["O", "X"], "e": "통일신라 때 오늘날 완도에 청해진을 두었어요."}, {"q": "광개토대왕릉비는 오늘날 한반도 남쪽에 있다.", "a": "X", "o": ["O", "X"], "e": "중국 지린성 지안(집안)에 있어요."}, {"q": "강화도 조약은 일본과 맺은 불평등 조약이다.", "a": "O", "o": ["O", "X"], "e": "1876년에 맺은 조약이에요."}],CONF={"ox": true, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>

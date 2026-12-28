@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설명 보고 사건 맞히기 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="설명 보고 사건 맞히기: 한 줄 설명을 읽고 어떤 역사적 사건인지 맞혀요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="한 줄 설명을 읽고 어떤 역사적 사건인지 맞혀요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>이 설명, 어떤 사건일까?</h1>
+  <p>연도와 한 줄 설명을 보고 어떤 사건인지 맞혀 보세요. 갑신정변, 임오군란, 아관파천처럼 헷갈리는 근대사 사건이 많이 나와요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices one" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>연도로 먼저 좁히세요.</b> 1880~1890년대는 개항기 사건이 몰려 있어요. 임오군란(1882) → 갑신정변(1884) → 동학 농민 운동(1894) → 을미사변(1895) → 아관파천(1896) 순서를 외워 두세요.</p><p><b>나라 이름에 주목하세요.</b> 병인양요는 프랑스, 신미양요는 미국이에요. 설명에 나온 나라가 결정적 단서예요.</p><p><b>같은 해 전투를 구분하세요.</b> 1920년 봉오동 전투는 홍범도, 청산리 대첩은 김좌진이 대표 인물이에요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-ox.html">한국사 OX 퀴즈</a><a href="korean-chosung.html">역사 인물 초성 퀴즈</a><a href="korean-years.html">한국사 연도 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-heritage.html">문화유산 어느 나라?</a><a href="korean-blank.html">한국사 빈칸 채우기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a><a href="korean-wrong.html">틀린 것 고르기</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-events",DATA=[{"q": "1894년 전봉준 등이 탐관오리와 외세에 맞서 일으킨 농민 봉기", "a": "동학 농민 운동", "o": ["동학 농민 운동", "갑신정변", "국채 보상 운동", "6월 민주 항쟁"], "e": "동학 농민 운동: 1894년 전봉준 등이 탐관오리와 외세에 맞서 일으킨 농민 봉기."}, {"q": "1884년 김옥균 등 급진 개화파가 우정총국 개국 축하연에서 일으킨 정변", "a": "갑신정변", "o": ["갑신정변", "묘청의 서경 천도 운동", "임오군란", "위화도 회군"], "e": "갑신정변: 1884년 김옥균 등 급진 개화파가 우정총국 개국 축하연에서 일으킨 정변."}, {"q": "1882년 구식 군인들이 차별 대우에 반발해 일으킨 사건", "a": "임오군란", "o": ["임오군란", "동학 농민 운동", "묘청의 서경 천도 운동", "병인양요"], "e": "임오군란: 1882년 구식 군인들이 차별 대우에 반발해 일으킨 사건."}, {"q": "1895년 일본이 명성황후를 시해한 사건", "a": "을미사변", "o": ["을미사변", "위화도 회군", "무신 정변", "묘청의 서경 천도 운동"], "e": "을미사변: 1895년 일본이 명성황후를 시해한 사건."}, {"q": "1896년 고종이 러시아 공사관으로 거처를 옮긴 일", "a": "아관파천", "o": ["아관파천", "계유정난", "청산리 대첩", "병자호란"], "e": "아관파천: 1896년 고종이 러시아 공사관으로 거처를 옮긴 일."}, {"q": "1907년 나라 빚을 국민의 힘으로 갚자며 벌인 운동", "a": "국채 보상 운동", "o": ["국채 보상 운동", "임오군란", "봉오동 전투", "갑신정변"], "e": "국채 보상 운동: 1907년 나라 빚을 국민의 힘으로 갚자며 벌인 운동."}, {"q": "1866년 프랑스가 강화도를 침략한 사건", "a": "병인양요", "o": ["병인양요", "봉오동 전투", "동학 농민 운동", "을미사변"], "e": "병인양요: 1866년 프랑스가 강화도를 침략한 사건."}, {"q": "1871년 미국이 강화도를 침략한 사건", "a": "신미양요", "o": ["신미양요", "무신 정변", "청산리 대첩", "동학 농민 운동"], "e": "신미양요: 1871년 미국이 강화도를 침략한 사건."}, {"q": "1926년 순종의 장례일에 일어난 만세 운동", "a": "6·10 만세 운동", "o": ["6·10 만세 운동", "묘청의 서경 천도 운동", "4·19 혁명", "신미양요"], "e": "6·10 만세 운동: 1926년 순종의 장례일에 일어난 만세 운동."}, {"q": "1929년 광주에서 시작돼 전국으로 퍼진 학생 항일 운동", "a": "광주 학생 항일 운동", "o": ["광주 학생 항일 운동", "갑신정변", "병인양요", "무신 정변"], "e": "광주 학생 항일 운동: 1929년 광주에서 시작돼 전국으로 퍼진 학생 항일 운동."}, {"q": "1920년 홍범도가 이끈 독립군이 일본군을 크게 이긴 전투", "a": "봉오동 전투", "o": ["봉오동 전투", "인조반정", "을미사변", "6월 민주 항쟁"], "e": "봉오동 전투: 1920년 홍범도가 이끈 독립군이 일본군을 크게 이긴 전투."}, {"q": "1920년 김좌진 등이 이끈 독립군 연합이 일본군을 이긴 전투", "a": "청산리 대첩", "o": ["청산리 대첩", "묘청의 서경 천도 운동", "임진왜란", "4·19 혁명"], "e": "청산리 대첩: 1920년 김좌진 등이 이끈 독립군 연합이 일본군을 이긴 전투."}, {"q": "1592년 일본이 조선을 침략하면서 시작된 전쟁", "a": "임진왜란", "o": ["임진왜란", "봉오동 전투", "무신 정변", "청산리 대첩"], "e": "임진왜란: 1592년 일본이 조선을 침략하면서 시작된 전쟁."}, {"q": "1636년 청나라가 침입해 인조가 남한산성으로 피란한 전쟁", "a": "병자호란", "o": ["병자호란", "인조반정", "무신 정변", "계유정난"], "e": "병자호란: 1636년 청나라가 침입해 인조가 남한산성으로 피란한 전쟁."}, {"q": "1388년 이성계가 요동 정벌 도중 군대를 돌린 사건", "a": "위화도 회군", "o": ["위화도 회군", "무신 정변", "청산리 대첩", "신미양요"], "e": "위화도 회군: 1388년 이성계가 요동 정벌 도중 군대를 돌린 사건."}, {"q": "1453년 수양대군이 김종서 등을 제거하고 권력을 잡은 사건", "a": "계유정난", "o": ["계유정난", "4·19 혁명", "5·18 민주화 운동", "6월 민주 항쟁"], "e": "계유정난: 1453년 수양대군이 김종서 등을 제거하고 권력을 잡은 사건."}, {"q": "1623년 서인 세력이 광해군을 몰아낸 사건", "a": "인조반정", "o": ["인조반정", "신미양요", "계유정난", "병자호란"], "e": "인조반정: 1623년 서인 세력이 광해군을 몰아낸 사건."}, {"q": "1960년 3·15 부정 선거에 맞서 일어난 시민 혁명", "a": "4·19 혁명", "o": ["4·19 혁명", "인조반정", "병인양요", "광주 학생 항일 운동"], "e": "4·19 혁명: 1960년 3·15 부정 선거에 맞서 일어난 시민 혁명."}, {"q": "1980년 광주에서 일어난 민주화 운동", "a": "5·18 민주화 운동", "o": ["5·18 민주화 운동", "4·19 혁명", "국채 보상 운동", "무신 정변"], "e": "5·18 민주화 운동: 1980년 광주에서 일어난 민주화 운동."}, {"q": "1987년 대통령 직선제 개헌을 이끌어 낸 시민 운동", "a": "6월 민주 항쟁", "o": ["6월 민주 항쟁", "국채 보상 운동", "신미양요", "묘청의 서경 천도 운동"], "e": "6월 민주 항쟁: 1987년 대통령 직선제 개헌을 이끌어 낸 시민 운동."}, {"q": "1170년 정중부 등 무신들이 일으킨 정변", "a": "무신 정변", "o": ["무신 정변", "청산리 대첩", "6월 민주 항쟁", "아관파천"], "e": "무신 정변: 1170년 정중부 등 무신들이 일으킨 정변."}, {"q": "1135년 묘청이 서경으로 수도를 옮기자고 주장하며 일으킨 난", "a": "묘청의 서경 천도 운동", "o": ["묘청의 서경 천도 운동", "6월 민주 항쟁", "임오군란", "아관파천"], "e": "묘청의 서경 천도 운동: 1135년 묘청이 서경으로 수도를 옮기자고 주장하며 일으킨 난."}],CONF={"ox": false, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>

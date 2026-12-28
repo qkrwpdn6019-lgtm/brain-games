@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>틀린 것 고르기 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="틀린 것 고르기: 네 가지 중 하나만 틀린 설명을 찾아요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="네 가지 중 하나만 틀린 설명을 찾아요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>이 중에 틀린 것 하나를 찾아라</h1>
+  <p>네 개의 보기 중 세 개는 맞고 하나만 틀렸어요. 틀린 하나를 골라 보세요. 한 문제에 네 가지 사실을 한꺼번에 복습할 수 있어요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices one" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요. 이 퀴즈는 틀린 것을 골라야 정답이에요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>질문을 다시 확인하세요.</b> "아닌 것", "틀린 것"을 고르는 문제예요. 습관적으로 맞는 것을 누르지 않도록 조심하세요.</p><p><b>확실한 것부터 지우세요.</b> 확실히 맞는 보기를 하나씩 지워 나가면 마지막에 남는 것이 정답이에요.</p><p><b>시대가 다른 하나를 찾으세요.</b> 틀린 보기는 대개 다른 시대나 다른 나라의 것이 섞여 들어가 있어요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-ox.html">한국사 OX 퀴즈</a><a href="korean-chosung.html">역사 인물 초성 퀴즈</a><a href="korean-years.html">한국사 연도 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-heritage.html">문화유산 어느 나라?</a><a href="korean-blank.html">한국사 빈칸 채우기</a><a href="korean-events.html">설명 보고 사건 맞히기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-wrong",DATA=[{"q": "세종의 업적이 아닌 것은?", "a": "수원 화성 건설", "o": ["수원 화성 건설", "훈민정음 창제", "집현전 육성", "측우기 제작"], "e": "수원 화성은 정조 때 쌓았어요."}, {"q": "정조와 관련 없는 것은?", "a": "훈민정음 창제", "o": ["훈민정음 창제", "규장각 설치", "수원 화성 건설", "장용영 설치"], "e": "훈민정음은 세종 때 만들었어요."}, {"q": "영조의 업적이 아닌 것은?", "a": "경국대전 완성", "o": ["경국대전 완성", "균역법 실시", "탕평비 건립", "속대전 편찬"], "e": "경국대전은 성종 때 완성됐어요."}, {"q": "고려 시대의 것이 아닌 것은?", "a": "첨성대", "o": ["첨성대", "팔만대장경", "직지심체요절", "상감청자"], "e": "첨성대는 신라의 천문대예요."}, {"q": "임진왜란 때 활약한 인물이 아닌 것은?", "a": "강감찬", "o": ["강감찬", "이순신", "권율", "곽재우"], "e": "강감찬은 고려 때 거란과 싸운 장군이에요."}, {"q": "독립운동가가 아닌 사람은?", "a": "정약용", "o": ["정약용", "김구", "안중근", "유관순"], "e": "정약용은 조선 후기 실학자예요."}, {"q": "신라의 문화유산이 아닌 것은?", "a": "무령왕릉", "o": ["무령왕릉", "첨성대", "석굴암", "불국사"], "e": "무령왕릉은 백제의 무덤이에요."}, {"q": "백제의 문화유산이 아닌 것은?", "a": "장군총", "o": ["장군총", "무령왕릉", "정림사지 5층 석탑", "백제 금동대향로"], "e": "장군총은 고구려의 무덤이에요."}, {"q": "고구려와 관련 없는 것은?", "a": "황산벌 전투", "o": ["황산벌 전투", "광개토대왕릉비", "장군총", "살수대첩"], "e": "황산벌 전투는 백제 계백과 신라의 싸움이에요."}, {"q": "조선의 궁궐이 아닌 것은?", "a": "만월대", "o": ["만월대", "경복궁", "창덕궁", "덕수궁"], "e": "만월대는 개성에 있는 고려의 궁궐터예요."}, {"q": "흥선대원군의 정책이 아닌 것은?", "a": "규장각 설치", "o": ["규장각 설치", "경복궁 중건", "서원 정리", "통상 수교 거부"], "e": "규장각은 정조가 설치했어요."}, {"q": "1910~1920년대에 일어난 일이 아닌 것은?", "a": "6·25 전쟁", "o": ["6·25 전쟁", "3·1 운동", "봉오동 전투", "6·10 만세 운동"], "e": "6·25 전쟁은 1950년에 시작됐어요."}, {"q": "조선 후기 실학자가 아닌 사람은?", "a": "정몽주", "o": ["정몽주", "정약용", "박지원", "박제가"], "e": "정몽주는 고려 말의 학자예요."}, {"q": "고려 때 활약한 인물이 아닌 사람은?", "a": "계백", "o": ["계백", "서희", "강감찬", "윤관"], "e": "계백은 백제의 장군이에요."}, {"q": "동학 농민 운동에 대한 설명으로 틀린 것은?", "a": "청산리 대첩으로 끝났다", "o": ["청산리 대첩으로 끝났다", "1894년에 일어났다", "전봉준이 이끌었다", "고부 봉기에서 시작됐다"], "e": "청산리 대첩은 1920년 독립군의 전투예요."}, {"q": "훈민정음에 대한 설명으로 틀린 것은?", "a": "세조 때 만들어졌다", "o": ["세조 때 만들어졌다", "1443년에 만들어졌다", "1446년에 반포됐다", "해례본이 전해진다"], "e": "세종 때 만들어졌어요."}, {"q": "수원 화성에 대한 설명으로 틀린 것은?", "a": "고려 시대에 쌓았다", "o": ["고려 시대에 쌓았다", "정조 때 완공됐다", "거중기를 사용했다", "유네스코 세계유산이다"], "e": "조선 정조 때 1796년에 완공됐어요."}, {"q": "대한민국 임시정부에 대한 설명으로 틀린 것은?", "a": "1945년에 처음 세워졌다", "o": ["1945년에 처음 세워졌다", "1919년에 세워졌다", "상하이에서 시작됐다", "김구가 주석을 지냈다"], "e": "1919년에 세워졌어요."}, {"q": "장보고에 대한 설명으로 틀린 것은?", "a": "고려의 장군이다", "o": ["고려의 장군이다", "청해진을 설치했다", "해상 무역을 이끌었다", "통일신라 사람이다"], "e": "장보고는 통일신라 사람이에요."}, {"q": "발해에 대한 설명으로 틀린 것은?", "a": "백제 유민이 세웠다", "o": ["백제 유민이 세웠다", "대조영이 세웠다", "고구려를 계승했다", "해동성국이라 불렸다"], "e": "고구려 유민 대조영이 세웠어요."}, {"q": "조선 건국에 대한 설명으로 틀린 것은?", "a": "왕건이 세웠다", "o": ["왕건이 세웠다", "1392년에 세워졌다", "이성계가 세웠다", "정도전이 설계에 참여했다"], "e": "왕건은 고려를 세웠어요."}, {"q": "직지심체요절에 대한 설명으로 틀린 것은?", "a": "지금 한국에 보관돼 있다", "o": ["지금 한국에 보관돼 있다", "고려 때 찍었다", "1377년에 찍었다", "금속활자로 찍었다"], "e": "현재 전하는 하권은 프랑스 국립도서관에 있어요."}],CONF={"ox": false, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>

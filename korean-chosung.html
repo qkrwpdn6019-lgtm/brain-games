@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>역사 인물 초성 퀴즈 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="역사 인물 초성 퀴즈: 초성과 설명을 보고 역사 인물을 맞혀요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="초성과 설명을 보고 역사 인물을 맞혀요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>초성으로 역사 인물 맞히기</h1>
+  <p>"ㅇㅅㅅ, 거북선" 하면 떠오르는 사람은? 초성 힌트와 한 줄 설명을 보고 역사 인물 24명 중 누구인지 골라 보세요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요. 보기에는 초성이 같은 글자 수의 이름이 섞여 나와요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>설명부터 읽으세요.</b> 초성만 보면 여러 이름이 떠오를 수 있어요. 설명 속 사건이나 책 이름이 가장 확실한 단서예요.</p><p><b>글자 수를 세어 보세요.</b> 초성 개수가 이름 글자 수예요. 보기 중 글자 수가 다른 이름은 바로 지울 수 있어요.</p><p><b>인물과 사건을 짝지으세요.</b> 을지문덕은 살수대첩, 강감찬은 귀주대첩처럼 인물마다 대표 사건 하나를 붙여 기억하면 좋아요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-ox.html">한국사 OX 퀴즈</a><a href="korean-years.html">한국사 연도 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-heritage.html">문화유산 어느 나라?</a><a href="korean-blank.html">한국사 빈칸 채우기</a><a href="korean-events.html">설명 보고 사건 맞히기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a><a href="korean-wrong.html">틀린 것 고르기</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-chosung",DATA=[{"q": "ㅇㅅㅅ · 임진왜란 때 거북선과 학익진으로 바다를 지킨 장군", "a": "이순신", "o": ["이순신", "장영실", "대조영", "유관순"], "e": "이순신: 임진왜란 때 거북선과 학익진으로 바다를 지킨 장군."}, {"q": "ㅅㅈㄷㅇ · 훈민정음을 만든 조선의 왕", "a": "세종대왕", "o": ["세종대왕", "을지문덕", "신사임당", "광개토대왕"], "e": "세종대왕: 훈민정음을 만든 조선의 왕."}, {"q": "ㄱㄱㅊ · 1019년 귀주대첩에서 거란군을 크게 무찌른 고려의 장군", "a": "강감찬", "o": ["강감찬", "윤봉길", "정약용", "유관순"], "e": "강감찬: 1019년 귀주대첩에서 거란군을 크게 무찌른 고려의 장군."}, {"q": "ㅇㅈㅁㄷ · 612년 살수대첩에서 수나라 군대를 물리친 고구려의 장군", "a": "을지문덕", "o": ["을지문덕", "신사임당", "세종대왕", "윤봉길"], "e": "을지문덕: 612년 살수대첩에서 수나라 군대를 물리친 고구려의 장군."}, {"q": "ㄱㄱ · 대한민국 임시정부 주석을 지냈고 백범일지를 쓴 독립운동가", "a": "김구", "o": ["김구", "이황", "서희", "주몽"], "e": "김구: 대한민국 임시정부 주석을 지냈고 백범일지를 쓴 독립운동가."}, {"q": "ㅇㅈㄱ · 1909년 하얼빈역에서 이토 히로부미를 저격한 독립운동가", "a": "안중근", "o": ["안중근", "장보고", "장영실", "김유신"], "e": "안중근: 1909년 하얼빈역에서 이토 히로부미를 저격한 독립운동가."}, {"q": "ㅇㄱㅅ · 3·1 운동 때 아우내 장터에서 만세 운동을 이끈 독립운동가", "a": "유관순", "o": ["유관순", "정약용", "장영실", "대조영"], "e": "유관순: 3·1 운동 때 아우내 장터에서 만세 운동을 이끈 독립운동가."}, {"q": "ㅈㅇㅇ · 목민심서를 쓰고 거중기를 고안한 조선 후기 실학자", "a": "정약용", "o": ["정약용", "김유신", "강감찬", "안중근"], "e": "정약용: 목민심서를 쓰고 거중기를 고안한 조선 후기 실학자."}, {"q": "ㅈㅇㅅ · 자격루를 만든 조선 세종 때의 과학자", "a": "장영실", "o": ["장영실", "정도전", "김정호", "강감찬"], "e": "장영실: 자격루를 만든 조선 세종 때의 과학자."}, {"q": "ㅇㅎ · 불교를 백성에게 널리 알린 신라의 승려", "a": "원효", "o": ["원효", "허준", "왕건", "서희"], "e": "원효: 불교를 백성에게 널리 알린 신라의 승려."}, {"q": "ㄱㅇㅅ · 김춘추와 함께 삼국 통일을 이끈 신라의 장군", "a": "김유신", "o": ["김유신", "정약용", "안중근", "장영실"], "e": "김유신: 김춘추와 함께 삼국 통일을 이끈 신라의 장군."}, {"q": "ㄱㄱㅌㄷㅇ · 영토를 크게 넓히고 영락이라는 연호를 쓴 고구려의 왕", "a": "광개토대왕", "o": ["광개토대왕", "신사임당", "을지문덕", "세종대왕"], "e": "광개토대왕: 영토를 크게 넓히고 영락이라는 연호를 쓴 고구려의 왕."}, {"q": "ㄷㅈㅇ · 698년 발해를 세운 사람", "a": "대조영", "o": ["대조영", "정도전", "윤봉길", "김유신"], "e": "대조영: 698년 발해를 세운 사람."}, {"q": "ㅈㅂㄱ · 청해진을 설치하고 바다 무역을 이끈 통일신라 사람", "a": "장보고", "o": ["장보고", "김정호", "이순신", "정도전"], "e": "장보고: 청해진을 설치하고 바다 무역을 이끈 통일신라 사람."}, {"q": "ㅅㅅㅇㄷ · 초충도로 유명한 조선의 예술가이자 율곡 이이의 어머니", "a": "신사임당", "o": ["신사임당", "을지문덕", "세종대왕", "윤봉길"], "e": "신사임당: 초충도로 유명한 조선의 예술가이자 율곡 이이의 어머니."}, {"q": "ㅇㅎ · 호는 퇴계, 도산서원과 관련 깊은 조선의 유학자", "a": "이황", "o": ["이황", "주몽", "김구", "왕건"], "e": "이황: 호는 퇴계, 도산서원과 관련 깊은 조선의 유학자."}, {"q": "ㅎㅈ · 동의보감을 쓴 조선의 의관", "a": "허준", "o": ["허준", "왕건", "이황", "주몽"], "e": "허준: 동의보감을 쓴 조선의 의관."}, {"q": "ㄱㅈㅎ · 대동여지도를 만든 조선 후기 지리학자", "a": "김정호", "o": ["김정호", "장보고", "안중근", "대조영"], "e": "김정호: 대동여지도를 만든 조선 후기 지리학자."}, {"q": "ㅇㅂㄱ · 1932년 상하이 훙커우 공원에서 의거를 일으킨 독립운동가", "a": "윤봉길", "o": ["윤봉길", "안중근", "강감찬", "장보고"], "e": "윤봉길: 1932년 상하이 훙커우 공원에서 의거를 일으킨 독립운동가."}, {"q": "ㅈㅁ · 고구려를 세운 사람", "a": "주몽", "o": ["주몽", "왕건", "계백", "이황"], "e": "주몽: 고구려를 세운 사람."}, {"q": "ㅇㄱ · 918년 고려를 세운 사람", "a": "왕건", "o": ["왕건", "주몽", "서희", "계백"], "e": "왕건: 918년 고려를 세운 사람."}, {"q": "ㅈㄷㅈ · 조선 건국을 설계하고 경복궁의 이름을 지은 사람", "a": "정도전", "o": ["정도전", "안중근", "장영실", "김정호"], "e": "정도전: 조선 건국을 설계하고 경복궁의 이름을 지은 사람."}, {"q": "ㄱㅂ · 황산벌에서 신라군에 맞서 싸운 백제의 장군", "a": "계백", "o": ["계백", "서희", "왕건", "원효"], "e": "계백: 황산벌에서 신라군에 맞서 싸운 백제의 장군."}, {"q": "ㅅㅎ · 거란과 외교 담판을 벌여 강동 6주를 얻은 고려의 외교관", "a": "서희", "o": ["서희", "주몽", "허준", "이황"], "e": "서희: 거란과 외교 담판을 벌여 강동 6주를 얻은 고려의 외교관."}],CONF={"ox": false, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>

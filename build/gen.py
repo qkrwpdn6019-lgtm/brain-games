@@ -1,7 +1,12 @@
 import sys, html
-sys.path.insert(0, '/home/user/build')
-from games import GAMES
-OUT = '/mnt/project-files/mini-site/'
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from games import GAMES as _G
+from quizzes import QUIZZES
+for _g in _G: _g.setdefault('cat', '두뇌 게임')
+GAMES = QUIZZES + _G
+OUT = os.path.dirname(HERE) + '/'
 SITE = '1분 두뇌 게임'
 EMAIL = 'qkrwpdn76@naver.com'
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">\n<link rel="stylesheet" href="style.css">'
@@ -34,7 +39,7 @@ FOOT = f'''<footer><div class="wrap">
 HELP = "const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};"
 
 def game_page(g):
-    others = ''.join(f'<a href="{o["slug"]}.html">{o["title"]}</a>' for o in GAMES if o is not g)
+    others = ''.join(f'<a href="{o["slug"]}.html">{o["title"]}</a>' for o in GAMES if o is not g and o['cat'] == g['cat'])
     how = ''.join(f'<li><strong>{i+1}. {a}</strong>{b}</li>' for i, (a, b) in enumerate(g['how']))
     tips = ''.join(f'<p><b>{a}</b> {b}</p>' for a, b in g['tips'])
     return head(f'{g["title"]} - {SITE}', g['short'] + '. 설치 없이 브라우저에서 바로 하는 무료 게임.',
@@ -73,13 +78,17 @@ def game_page(g):
 '''
 
 def index():
-    cards = ''.join(f'<a class="gcard" href="{g["slug"]}.html"><i style="background:{g["color"]}">{g["glyph"]}</i><b>{g["title"]}</b><span>{g["short"]}</span></a>' for g in GAMES)
-    return head(f'{SITE} - 무료 브라우저 퍼즐 게임 10종', '설치 없이 1분이면 즐기는 무료 두뇌 게임 10종. 숫자 퍼즐, 반응속도, 기억력, 암산, 초성 퀴즈까지.',
-                '설치 없이 브라우저에서 바로 하는 1분짜리 두뇌 게임 10종을 모은 사이트의 메인 페이지입니다. 노란 배너 아래 색색의 게임 카드가 격자로 놓여 있고, 숫자 퍼즐, 반응속도 테스트, 카드 짝 맞추기, 암산, 초성 퀴즈 같은 미니 게임 모음, 캐주얼 게임 포털입니다.') + f'''<main>
+    cats = []
+    for g in GAMES:
+        if g['cat'] not in cats: cats.append(g['cat'])
+    card = lambda g: f'<a class="gcard" href="{g["slug"]}.html"><i style="background:{g["color"]}">{g["glyph"]}</i><b>{g["title"]}</b><span>{g["short"]}</span></a>'
+    cards = ''.join(f'<h2 style="margin:28px 0 14px">{c}</h2><div class="cards">' + ''.join(card(g) for g in GAMES if g['cat'] == c) + '</div>' for c in cats)
+    return head(f'{SITE} - 무료 상식 퀴즈와 두뇌 게임', f'설치 없이 바로 하는 무료 상식 퀴즈와 두뇌 게임 {len(GAMES)}종. 한국사 퀴즈, 숫자 퍼즐, 반응속도, 기억력 게임까지.',
+                '설치 없이 브라우저에서 바로 하는 상식 퀴즈와 1분짜리 두뇌 게임을 모은 사이트의 메인 페이지입니다. 노란 배너 아래 색색의 게임 카드가 격자로 놓여 있고, 숫자 퍼즐, 반응속도 테스트, 카드 짝 맞추기, 암산, 초성 퀴즈 같은 미니 게임 모음, 캐주얼 게임 포털입니다.') + f'''<main>
 <section class="hero"><div class="wrap">
-  <h1>1분이면 충분한 두뇌 게임 10종</h1>
-  <p>설치도 회원가입도 없이 바로 시작하세요. 숫자, 기억력, 반응속도, 어휘력까지 쉬는 시간에 머리를 깨우는 게임을 모았어요.</p>
-  <div class="cards">{cards}</div>
+  <h1>상식 퀴즈와 1분 두뇌 게임</h1>
+  <p>설치도 회원가입도 없이 바로 시작하세요. 매주 새 주제의 상식 퀴즈가 추가되고, 숫자·기억력·반응속도 게임도 즐길 수 있어요.</p>
+  {cards}
 </div></section>
 <!-- 광고 자리 1 -->
 <div class="ad wrap"></div>

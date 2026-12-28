@@ -67,3 +67,6 @@ footer a{color:#f4f1ff}
 .embed body{background:transparent}.embed .hero{border:0;padding:8px 0;background:transparent}
 .embed .side{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.embed .stat{padding:6px 10px;flex-direction:column;gap:2px}.embed .stat b{font-size:22px}.embed .side .btn{grid-column:1/-1}
 @media(max-width:760px){.embed .side{order:-1}.embed .game{gap:12px}}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.choices button{font-size:clamp(18px,4vw,24px);padding:8px 12px;line-height:1.3}
+.choices button.ok{background:#3ccf91;color:#1b1b3a}.choices button.bad{background:var(--acc);color:#fff}

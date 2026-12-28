@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국사 연도 퀴즈 - 1분 두뇌 게임</title>
+<meta name="claude:search" content="한국사 연도 퀴즈: 역사적 사건이 일어난 해를 맞혀요. 무료 브라우저 미니 게임 페이지로, 게임판 옆에 점수와 최고 기록이 있고 아래에 게임 방법과 공략 팁이 있습니다.">
+<meta name="description" content="역사적 사건이 일어난 해를 맞혀요. 설치 없이 브라우저에서 바로 하는 무료 게임.">
+<!-- 애드센스 승인 후 여기에 애드센스 코드 한 줄을 붙여 넣으세요 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="index.html"><b>Σ</b>1분 두뇌 게임</a>
+  <nav><a href="index.html">전체 게임</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <h1>이 사건은 몇 년에 일어났을까?</h1>
+  <p>고려 건국부터 서울 올림픽까지, 사건 24개의 연도를 맞혀 보세요. 보기는 정답과 가까운 연도로 나와서 꽤 헷갈려요.</p>
+  <div class="game">
+    <div class="board-box"><p id="prog" style="margin:0;color:var(--soft);font-weight:700"></p><p id="qt" style="font:400 clamp(22px,4.5vw,30px)/1.35 Jua,sans-serif;margin:8px 0 4px;min-height:3em"></p><div class="choices" id="ch"></div><p id="ex" style="margin:12px 0 0;color:var(--soft)"></p><button class="btn" id="nx" hidden style="margin-top:12px;width:100%">다음 문제</button><p id="msg" aria-live="polite"></p></div>
+    <div class="side"><div class="stat"><span>맞힌 문제</span><b id="score">0</b></div><div class="stat"><span>최고 기록</span><b id="best">0</b></div><button class="btn" id="start">시작하기</button></div>
+  </div>
+</div></section>
+<!-- 광고 자리 1: 애드센스 승인 후 광고 단위 코드를 이 div 안에 넣으세요 -->
+<div class="ad wrap"></div>
+<section><div class="wrap">
+  <h2>게임 방법</h2>
+  <ol class="steps"><li><strong>1. 시작하기</strong>시작 버튼을 누르면 문제 은행에서 10문제가 무작위로 나와요. 할 때마다 문제가 달라져요.</li><li><strong>2. 답 고르기</strong>보기 중 정답이라고 생각하는 것을 눌러요.</li><li><strong>3. 해설 보기</strong>답을 고르면 정답과 짧은 해설이 나와요. 틀린 문제는 해설을 꼭 읽어 보세요.</li><li><strong>4. 기록 확인</strong>10문제를 다 풀면 맞힌 개수가 나오고, 최고 기록은 이 기기에 저장돼요.</li></ol>
+</div></section>
+<section style="padding-top:0"><div class="wrap prose">
+  <h2>공략 팁</h2>
+  <p><b>기준 연도를 몇 개 외우세요.</b> 918 고려, 1392 조선, 1592 임진왜란, 1919 3·1 운동, 1945 광복. 이 다섯 개만 알아도 나머지 연도를 가늠하기 쉬워요.</p><p><b>같은 해 사건을 묶으세요.</b> 1919년에는 3·1 운동과 대한민국 임시정부 수립이 함께 있어요. 묶어서 외우면 두 문제를 한 번에 잡아요.</p><p><b>앞뒤 관계로 추리하세요.</b> 위화도 회군(1388) 뒤에 조선 건국(1392), 그 뒤에 한양 천도(1394)처럼 사건의 순서를 떠올리면 보기를 줄일 수 있어요.</p>
+  <h2>다른 게임도 해 보세요</h2>
+  <div class="more"><a href="korean-kings.html">조선의 왕 퀴즈</a><a href="korean-ox.html">한국사 OX 퀴즈</a><a href="korean-chosung.html">역사 인물 초성 퀴즈</a><a href="korean-order.html">먼저 일어난 일은?</a><a href="korean-heritage.html">문화유산 어느 나라?</a><a href="korean-blank.html">한국사 빈칸 채우기</a><a href="korean-events.html">설명 보고 사건 맞히기</a><a href="korean-timeattack.html">삼국 시대 60초 타임어택</a><a href="korean-wrong.html">틀린 것 고르기</a></div>
+</div></section>
+<!-- 광고 자리 2 -->
+<div class="ad wrap"></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 1분 두뇌 게임 · 문의 qkrwpdn76@naver.com</span>
+  <span><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a></span>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);const getBest=k=>{try{return +localStorage.getItem('mg-'+k)||0}catch(e){return 0}};const setBest=(k,v)=>{try{localStorage.setItem('mg-'+k,v)}catch(e){}};const msg=t=>{$('msg').textContent=t};
+const KEY="korean-years",DATA=[{"q": "고구려 살수대첩은(는) 몇 년?", "a": "612", "o": ["612", "608", "617", "610"], "e": "고구려 살수대첩: 612년"}, {"q": "신라의 삼국 통일 완성은(는) 몇 년?", "a": "676", "o": ["676", "696", "684", "646"], "e": "신라의 삼국 통일 완성: 676년"}, {"q": "발해 건국은(는) 몇 년?", "a": "698", "o": ["698", "678", "701", "710"], "e": "발해 건국: 698년"}, {"q": "고려 건국은(는) 몇 년?", "a": "918", "o": ["918", "920", "908", "910"], "e": "고려 건국: 918년"}, {"q": "귀주대첩은(는) 몇 년?", "a": "1019", "o": ["1019", "1017", "1011", "1007"], "e": "귀주대첩: 1019년"}, {"q": "위화도 회군은(는) 몇 년?", "a": "1388", "o": ["1388", "1385", "1418", "1378"], "e": "위화도 회군: 1388년"}, {"q": "조선 건국은(는) 몇 년?", "a": "1392", "o": ["1392", "1380", "1404", "1389"], "e": "조선 건국: 1392년"}, {"q": "한양 천도은(는) 몇 년?", "a": "1394", "o": ["1394", "1395", "1397", "1399"], "e": "한양 천도: 1394년"}, {"q": "훈민정음 반포은(는) 몇 년?", "a": "1446", "o": ["1446", "1448", "1476", "1444"], "e": "훈민정음 반포: 1446년"}, {"q": "임진왜란 발발은(는) 몇 년?", "a": "1592", "o": ["1592", "1594", "1596", "1591"], "e": "임진왜란 발발: 1592년"}, {"q": "병자호란 발발은(는) 몇 년?", "a": "1636", "o": ["1636", "1624", "1634", "1640"], "e": "병자호란 발발: 1636년"}, {"q": "강화도 조약 체결은(는) 몇 년?", "a": "1876", "o": ["1876", "1896", "1873", "1871"], "e": "강화도 조약 체결: 1876년"}, {"q": "동학 농민 운동은(는) 몇 년?", "a": "1894", "o": ["1894", "1889", "1890", "1884"], "e": "동학 농민 운동: 1894년"}, {"q": "대한제국 선포은(는) 몇 년?", "a": "1897", "o": ["1897", "1905", "1877", "1885"], "e": "대한제국 선포: 1897년"}, {"q": "을사늑약 체결은(는) 몇 년?", "a": "1905", "o": ["1905", "1904", "1893", "1901"], "e": "을사늑약 체결: 1905년"}, {"q": "국권 피탈(경술국치)은(는) 몇 년?", "a": "1910", "o": ["1910", "1905", "1898", "1906"], "e": "국권 피탈(경술국치): 1910년"}, {"q": "3·1 운동은(는) 몇 년?", "a": "1919", "o": ["1919", "1921", "1922", "1914"], "e": "3·1 운동: 1919년"}, {"q": "광복은(는) 몇 년?", "a": "1945", "o": ["1945", "1915", "1955", "1950"], "e": "광복: 1945년"}, {"q": "대한민국 정부 수립은(는) 몇 년?", "a": "1948", "o": ["1948", "1952", "1956", "1949"], "e": "대한민국 정부 수립: 1948년"}, {"q": "6·25 전쟁 발발은(는) 몇 년?", "a": "1950", "o": ["1950", "1920", "1949", "1960"], "e": "6·25 전쟁 발발: 1950년"}, {"q": "4·19 혁명은(는) 몇 년?", "a": "1960", "o": ["1960", "1968", "1970", "1990"], "e": "4·19 혁명: 1960년"}, {"q": "5·18 민주화 운동은(는) 몇 년?", "a": "1980", "o": ["1980", "1960", "1970", "1982"], "e": "5·18 민주화 운동: 1980년"}, {"q": "서울 올림픽 개최은(는) 몇 년?", "a": "1988", "o": ["1988", "1968", "1986", "1976"], "e": "서울 올림픽 개최: 1988년"}, {"q": "대한민국 임시정부 수립은(는) 몇 년?", "a": "1919", "o": ["1919", "1921", "1922", "1914"], "e": "대한민국 임시정부 수립: 1919년"}],CONF={"ox": false, "time": 0, "n": 10};
+const QS=DATA,CFG=CONF;let set=[],i=0,score=0,run=false,lock=false,time=0,last=0,raf,best=getBest(KEY);
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function show(){const q=set[i];lock=false;$('prog').textContent=(i+1)+' / '+set.length;$('qt').textContent=q.q;$('ex').textContent='';$('nx').hidden=true;
+ const opts=CFG.ox?q.o:shuf(q.o);$('ch').innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');
+ [...$('ch').children].forEach((b,k)=>b.dataset.v=opts[k])}
+function end(){run=false;cancelAnimationFrame(raf);$('qt').textContent=`끝! ${set.length}문제 중 ${score}개를 맞혔어요.`;$('ch').innerHTML='';$('nx').hidden=true;$('prog').textContent='';
+ if(score>best){best=score;setBest(KEY,best);msg('새 최고 기록이에요!')}else msg('다시 도전해 보세요.');$('best').textContent=best}
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!run||lock)return;lock=true;const q=set[i],ok=b.dataset.v===q.a;
+ if(ok){score++;b.classList.add('ok');msg('정답!')}else{b.classList.add('bad');[...$('ch').children].find(x=>x.dataset.v===q.a)?.classList.add('ok');msg('아쉬워요. 정답은 '+q.a);if(CFG.time)time-=3}
+ $('score').textContent=score;$('ex').textContent=q.e||'';
+ if(CFG.time){setTimeout(()=>{if(!run)return;i++;i<set.length?show():end()},ok?500:1200)}else{$('nx').hidden=false;$('nx').textContent=i+1<set.length?'다음 문제':'결과 보기';$('nx').focus()}});
+$('nx').addEventListener('click',()=>{i++;i<set.length?show():end()});
+function tick(t){if(!run)return;if(last)time-=(t-last)/1000;last=t;if(time<=0){time=0;$('time').textContent=0;$('bar').style.width='0%';end();return}
+ $('time').textContent=Math.ceil(time);$('bar').style.width=time/CFG.time*100+'%';raf=requestAnimationFrame(tick)}
+$('start').addEventListener('click',()=>{cancelAnimationFrame(raf);set=shuf(QS).slice(0,CFG.n);i=0;score=0;run=true;$('score').textContent=0;msg('');
+ if(CFG.time){time=CFG.time;last=0;raf=requestAnimationFrame(tick)}show()});
+$('best').textContent=best;$('qt').textContent='시작 버튼을 누르면 문제가 나와요.';msg('');
+
+}
+</script>
+</body>
+</html>
